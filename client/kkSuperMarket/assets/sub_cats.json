@@ -1,0 +1,76 @@
+{
+    "sub_categories": {
+        "1": {
+            "1": {
+                "sub_cat_name": "Fresh Vegetables",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/3/19/b2676f05-a400-41d7-9972-bc7a182c9a57_6d253ad3-aa89-460e-adce-3e20698c008f"
+            },
+            "2": {
+                "sub_cat_name": "Leafy & Seasoning",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/3/19/30b88794-29ec-4c4a-a983-1e9c7b75bde3_0496956a-6096-4027-842b-7505f9bd3196"
+            },
+            "3": {
+                "sub_cat_name": "Pooja & Festive",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/3/19/15b9ed6a-7961-453d-9e19-61001e78666a_b9a24a86-77e1-49e2-892e-305a2a45b25a"
+            },
+            "4": {
+                "sub_cat_name": "Exotic Vegetables",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/3/19/4ee251e0-82ba-470e-a5c1-29660f5ca2cd_10165714-d5c1-4e05-b29a-d1598937f73b"
+            },
+            "5": {
+                "sub_cat_name": "Fresh Fruits",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/9/25/664d2dba-177e-49da-b8dc-33153408b15f_62dcbcee-67e4-4018-b665-d27f8d76ce8e"
+            },
+            "6": {
+                "sub_cat_name": "Cuts & Sprouts",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/3/19/03b3be59-51bc-4127-9cea-8179017f68d5_4420c246-b05a-413a-8494-deeb470112c7"
+            }
+        },
+        "2": {
+            "1": {
+                "sub_cat_name": "Basmati Rice",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/6b4f6368-c143-4a0c-b515-ea96103fe6cf_b1d6f34d-0466-4c44-bf42-d1595ec141f4"
+            },
+            "2": {
+                "sub_cat_name": "Atta",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/1561a092-2185-4dbc-93e9-fe006529737b_5215c0e8-8432-4fae-a5e5-b6bc358652e1"
+            },
+            "3": {
+                "sub_cat_name": "Rice",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2024/9/20/e5f2e2e4-ad26-45cb-9453-7e9efcec4bad_47e132f5-18d0-4597-89db-e8b74342e933"
+            },
+            "4": {
+                "sub_cat_name": "Besan, Sooji & Maida",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/6c94b481-ac42-4084-b6b9-787cd2ea1838_26194284-b619-4b4c-9029-35a03ea15f7a"
+            },
+            "5": {
+                "sub_cat_name": "Toor, Moong & Urad",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2024/10/20/8c2a4cf7-83b2-469d-abcc-cf5e41200fa1_ea666101-d9a8-457f-87d2-8394e5c3e449"
+            },
+            "6": {
+                "sub_cat_name": "Rajma, Chola & Others",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2024/10/20/d11e7b08-61a0-472e-92f3-249874f60bd2_c0673b92-a94a-4941-a796-9027612c5735"
+            },
+            "7": {
+                "sub_cat_name": "Poha & Puffed Rice",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/f3931a4a-8bef-4a9d-8c10-d385d77f54a6_455f39ac-456f-4098-a66f-477a57bb2155"
+            },
+            "8": {
+                "sub_cat_name": "Ready to Cook Flour Mix",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2024/9/20/aac3e14a-e853-4e6c-ad11-47f823c5b974_85a731bf-aa6b-4fae-ac17-6d96385b7644"
+            },
+            "9": {
+                "sub_cat_name": "Millets & Daliya",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/6f7d4ca3-c7b6-4644-a8f7-8b7a56a04542_cc7fc1c2-1007-46a5-9cb0-7f502fa93b63"
+            },
+            "10": {
+                "sub_cat_name": "Other Flours",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/304bffef-3aee-4ae6-a258-f889e4d1545c_b45b08bb-854d-4bb7-ba33-80a415d07c38"
+            },
+            "11": {
+                "sub_cat_name": "Soya Chunk & Badi",
+                "sub_cat_img_url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96/NI_CATALOG/IMAGES/CIW/2025/2/17/60a9d5dd-f628-41bb-93e4-52b7e42ab58f_df8a22f9-a0ec-4112-b11a-d30cbcb6b904"
+            }
+        }
+    }
+}
