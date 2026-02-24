@@ -1,20 +1,44 @@
-import {
-    StyleSheet, Text, FlatList,
-    TouchableOpacity, View, Image,
-    LogBox,
-} from 'react-native'
-import React, { useRef, useEffect, useState, useMemo, useCallback } from 'react'
+import Entypo from '@expo/vector-icons/Entypo';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import Entypo from '@expo/vector-icons/Entypo';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    FlatList,
+    Image,
+    LogBox,
+    StyleSheet, Text,
+    TouchableOpacity, View,
+} from 'react-native';
 import Modal from 'react-native-modal';
 
-import subCategoriesDATAJson from "../../../assets/sub_cats.json";
-import allProductsDATAJson from "../../../assets/all_products.json";
+// import allProductsDATAJson from "../../../assets/all_products.json";
 
 LogBox.ignoreLogs(["VirtualizedList: You have a large list that is slow to update"]);
+
+const GET_SUB_CATEGORIES_URL = "http://13.201.80.162:3000/get_subcategories";
+const GET_PRODUCTS_URL = "http://13.201.80.162:3000/get_products_by_subcategory";
+
+
+interface SubCategory {
+    subcategory_id: string;
+    subcategory_name: string;
+    thumbnail_url: string;
+    display_order: number;
+}
+
+interface Product {
+    barcode: string;
+    mrp: number;
+    product_id: string;
+    product_name: string;
+    image_path_url: string;
+    product_description: string;
+}
+
+// interface Props {
+//     categoryId: string;
+// }
 
 // const subCategories = [
 //     { name: "Noodeles, Pasta, Vermicelli", id: 0, url: "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_400/NI_CATALOG/IMAGES/CIW/2025/7/15/da9542e9-0c6b-4fc3-bd65-422ab537a4aa_ac5adc39-bf55-492f-94d4-1c0ac65dea46" },
@@ -40,60 +64,120 @@ LogBox.ignoreLogs(["VirtualizedList: You have a large list that is slow to updat
 const subCategory = () => {
 
     const router = useRouter();
-    const { id, name, url } = useLocalSearchParams<{
-        id: string;
-        name: string;
-        url: string;
+    const { category_id, category_name, thumbnail_url } = useLocalSearchParams<{
+        category_id: string;
+        category_name: string;
+        thumbnail_url: string;
     }>();
 
+    const [subCategoryData, setSubCategoryData] = useState<SubCategory[]>([]);
+    const [productData, setProductData] = useState<Product[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
     const [visible, setPriceVisible] = useState(false);
     const [selectedItem, setSelectedItem] = useState<Product | null>(null);
-    const [selectedSubCat, setSelectedSubCat] = useState<string>("1");
-    const productListRef = useRef<FlatList>(null);
+    const [selectedSubCat, setSelectedSubCat] = useState<string | null>(null);
+    // const productListRef = useRef<FlatList>(null);
 
-    interface SubCategory {
-        sub_cat_name: string;
-        sub_cat_img_url: string;
-    }
+    // interface SubCategory {
+    //     sub_cat_name: string;
+    //     sub_cat_img_url: string;
+    // }
 
-    interface SubCategoriesData {
-        sub_categories: Record<string, Record<string, SubCategory>>;
-    }
-    type ProductALL = {
-        name: string;
-        image_url: string;
+    // interface SubCategoriesData {
+    //     sub_categories: Record<string, Record<string, SubCategory>>;
+    // }
+    // type ProductALL = {
+    //     name: string;
+    //     image_url: string;
+    // };
+    // type ProductData = {
+    //     products: Record<string, ProductALL>;
+    // };
+    // type AllProductsData = Record<string, Record<string, ProductData>>;
+    // type Product = {
+    //     name: string;
+    //     url: string;
+    //     price1: string;
+    //     price2: string;
+    // };
+
+    const fetchSubCategories = async (): Promise<void> => {
+        try {
+            setLoading(true);
+
+            const response = await fetch(
+                `${GET_SUB_CATEGORIES_URL}?categoryId=${category_id}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch sub categories');
+            }
+
+            const json: SubCategory[] = await response.json();
+
+            // Optional: sort by display_order
+            json.sort((a, b) => a.display_order - b.display_order);
+
+            setSubCategoryData(json);
+            if (!selectedSubCat) setSelectedSubCat(json[0]?.subcategory_id || null);
+            console.log("Sub Cat ID Selected",selectedSubCat);
+            
+            fetchProducts();
+        } catch (err) {
+            setError((err as Error).message);
+        } finally {
+            setLoading(false);
+        }
     };
-    type ProductData = {
-        products: Record<string, ProductALL>;
-    };
-    type AllProductsData = Record<string, Record<string, ProductData>>;
-    type Product = {
-        name: string;
-        url: string;
-        price1: string;
-        price2: string;
+
+    const fetchProducts = async (): Promise<void> => {
+        try {
+            setLoading(true);
+
+            const response = await fetch(
+                `${GET_PRODUCTS_URL}?subcategory_id=${selectedSubCat}`
+            );
+
+            console.log(response);
+            
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch products');
+            }
+
+            const json: Product[] = await response.json();
+
+            setProductData(json);
+            console.log(json);
+            
+        } catch (err) {
+            setError((err as Error).message);
+        } finally {
+            setLoading(false);
+        }
     };
 
-
-    const allProductsData = allProductsDATAJson as AllProductsData;
-    const subCategoriesDATA: SubCategoriesData = subCategoriesDATAJson;
-    const categoryObject = subCategoriesDATA.sub_categories?.[id] || {};
-    const categoryArray = useMemo(() => {
-        const categoryObject = subCategoriesDATA.sub_categories?.[id] || {};
-        return Object.entries(categoryObject).map(([key, item]) => ({
-            id: key,
-            ...item,
-        }));
-    }, [id]);
-    const productObject =
-        allProductsData?.[id]?.[selectedSubCat]?.products || {};
-    const productArray = useMemo(() => {
-        const productObject = allProductsData?.[id]?.[selectedSubCat]?.products || {};
-        return Object.entries(productObject).map(([key, item]) => ({
-            id: key,
-            ...item,
-        }));
-    }, [id, selectedSubCat]);
+    // const allProductsData = allProductsDATAJson as AllProductsData;
+    // const subCategoriesDATA = subCategoryData;
+    // const productArray = productData;
+    // const categoryObject = subCategoriesDATA.sub_categories?.[category_id] || {};
+    // const categoryArray = useMemo(() => {
+    //     const categoryObject = subCategoriesDATA.sub_categories?.[category_id] || {};
+    //     return Object.entries(categoryObject).map(([key, item]) => ({
+    //         category_id: key,
+    //         ...item,
+    //     }));
+    // }, [category_id]);
+    // const productObject =
+    //     allProductsData?.[category_id]?.[selectedSubCat]?.products || {};
+    // const productArray = useMemo(() => {
+    //     const productObject = allProductsData?.[category_id]?.[selectedSubCat]?.products || {};
+    //     return Object.entries(productObject).map(([key, item]) => ({
+    //         category_id: key,
+    //         ...item,
+    //     }));
+    // }, [category_id, selectedSubCat]);
 
     const openModal = (item: Product) => {
         setSelectedItem(item);  // 👈 pass data here
@@ -107,41 +191,42 @@ const subCategory = () => {
     };
 
     useEffect(() => {
-        productListRef.current?.scrollToOffset({ offset: 0, animated: false });
+        fetchSubCategories();
+        // productListRef.current?.scrollToOffset({ offset: 0, animated: false });
     }, [selectedSubCat]);
 
     const SubCategoryItem = React.memo(({ item, onPress, isSelected }: any) => (
         <TouchableOpacity
             activeOpacity={0.8}
-            onPress={onPress}
+            onPress={() => handleSelectSubCategory(item.subcategory_id)}
             style={[
                 styles.subCategoryTO,
                 isSelected && styles.selectedSubCategoryTO,
             ]}
         >
-            <Image style={styles.subCategoryThumbnail} source={{ uri: item.sub_cat_img_url }} />
+            <Image style={styles.subCategoryThumbnail} source={{ uri: item.thumbnail_url }} />
             <Text numberOfLines={2} style={styles.subCategoryNameText}>
-                {item.sub_cat_name}
+                {item.subcategory_name}
             </Text>
         </TouchableOpacity>
     ));
 
     const ProductItem = React.memo(({ item, onPress }: any) => (
         <TouchableOpacity style={styles.productContainer} onPress={onPress}>
-            <Image style={styles.productThumbnail} source={{ uri: item.image_url }} />
+            <Image style={styles.productThumbnail} source={{ uri: item.image_path_url }} />
             <TouchableOpacity
                 style={styles.addProductIcon}
-                onPress={() => openModal({
-                    name: item.name,
-                    url: item.image_url,
-                    price1: "100",
-                    price2: "200",
-                })}
+                // onPress={() => openModal({
+                //     product_name: item.product_name,
+                //     image_path_url: item.image_path_url + "image_thumbnail.png",
+                //     price1: "100",
+                //     price2: "200",
+                // })}>
             >
                 <Entypo name="plus" size={20} color="black" />
             </TouchableOpacity>
             <Text numberOfLines={2} style={styles.productHeader}>
-                {item.name}
+                {item.product_name}
             </Text>
             <Text numberOfLines={2} style={styles.productSubHeader}>
                 Product details in gray and two lines
@@ -158,8 +243,8 @@ const subCategory = () => {
         ({ item }: any) => (
             <SubCategoryItem
                 item={item}
-                isSelected={item.id === selectedSubCat}
-                onPress={() => setSelectedSubCat(item.id)}
+                isSelected={item.subcategory_id === selectedSubCat}
+                onPress={() => setSelectedSubCat(item.subcategory_id)}
             />
         ),
         [selectedSubCat]
@@ -180,16 +265,16 @@ const subCategory = () => {
                 <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
                     <Ionicons name="arrow-back" size={32} color="black" />
                 </TouchableOpacity>
-                <Text style={styles.catergoryHeading}>{name}</Text>
+                <Text style={styles.catergoryHeading}>{category_name}</Text>
                 <TouchableOpacity style={styles.searchIcon}>
                     <FontAwesome name="search" size={24} color="#353535" />
                 </TouchableOpacity>
             </View>
             <View style={{ flexDirection: 'row' }}>
                 <FlatList
-                    data={categoryArray}
+                    data={subCategoryData}
                     renderItem={renderSubCategory}
-                    keyExtractor={(item) => item.id}
+                    keyExtractor={(item) => item.subcategory_id.toString()}
                     numColumns={1}
                     extraData={selectedSubCat}
                     style={styles.subCategoryFlatList}
@@ -201,10 +286,10 @@ const subCategory = () => {
                     removeClippedSubviews
                 />
                 <FlatList
-                    ref={productListRef}
-                    data={productArray}
+                    // ref={productListRef}
+                    data={productData}
                     renderItem={renderProduct}
-                    keyExtractor={(item) => item.id.toString()}
+                    keyExtractor={(item) => item.product_id.toString()}
                     numColumns={2}
                     style={{ marginLeft: 0, marginTop: 20, backgroundColor: 'pink', }}
                     showsVerticalScrollIndicator={false}
@@ -223,16 +308,16 @@ const subCategory = () => {
                 animationOut="slideOutDown"
             >
                 <View style={styles.modalContent}>
-                    <Text style={{ fontWeight: 'bold', fontSize: 20, margin: 5, }} >{selectedItem?.name}</Text>
+                    <Text style={{ fontWeight: 'bold', fontSize: 20, margin: 5, }} >{selectedItem?.product_name}</Text>
                     <View style={styles.modalPrices}>
-                        <Image style={{ width: 90, height: 90 }} source={{ uri: selectedItem?.url }} />
-                        <Text>{selectedItem?.price1} x 2</Text>
-                        <Text>{selectedItem?.price1}</Text>
+                        <Image style={{ width: 90, height: 90 }} source={{ uri: selectedItem?.image_path_url }} />
+                        {/* <Text>{selectedItem?.price1} x 2</Text>
+                        <Text>{selectedItem?.price1}</Text> */}
 
                     </View>
                     <View style={styles.modalPrices}>
-                        <Image style={{ width: 90, height: 90 }} source={{ uri: selectedItem?.url }} />
-                        <Text>{selectedItem?.price2}</Text>
+                        <Image style={{ width: 90, height: 90 }} source={{ uri: selectedItem?.image_path_url }} />
+                        {/* <Text>{selectedItem?.price2}</Text> */}
                     </View>
                 </View>
             </Modal>
